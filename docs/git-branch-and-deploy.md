@@ -2,6 +2,24 @@
 
 `main` is the live site. Every change goes through a branch and a pull request.
 
+```mermaid
+flowchart LR
+  B["Branch"] --> PR["PR to main"]
+  PR --> CI["CI: web-build-test"]
+  CI -->|"fails"| B
+  CI -->|"passes"| M["Squash and merge"]
+  M --> Build
+  Cron["Daily schedule"] --> Build
+  Manual["Run workflow"] --> Build
+
+  subgraph D["Deploy"]
+    Build["build job<br/>feed, build, browser tests"] -->|"passes"| Publish["deploy job<br/>publish to Pages"]
+  end
+
+  Publish --> Live["Live site"]
+  Build -.->|"fails"| Keep["Current site stays up"]
+```
+
 ## Make a change
 1. Start from an up-to-date `main`:
    ```bash
@@ -9,14 +27,35 @@
    git pull --prune
    git switch -c feat/my-change
    ```
+   Use `feat/`, `fix/`, `docs/`, or `chore/`.
 2. Make the change, then run the checks in the [README](../README.md#check-it).
-3. Commit, push the branch, and open a pull request to `main`.
-4. Wait for the `web-build-test` check to pass, then **Squash and merge**.
+3. Commit, push the branch, and open a pull request to `main`:
+   ```bash
+   git add -A
+   git commit -m "Short description of the change"
+   git push -u origin feat/my-change
+   ```
+4. When `web-build-test` passes, **Squash and merge**, then delete the branch.
 
-## What happens after the merge
-`deploy.yml` downloads the episodes, builds the site, tests it, and publishes it to GitHub Pages. It also runs every day, to pick up new episodes. To publish one sooner: **Actions → Deploy → Run workflow**.
+## What runs
+| Workflow | When | What it does |
+|---|---|---|
+| **CI** (`ci.yml`) | Pull requests to `main` | Install, security audit, loader tests, build, browser tests |
+| **Deploy** (`deploy.yml`) | Merge to `main`, daily at 11:23 UTC, or by hand | Install, loader tests, build with fresh episodes, browser tests, publish |
+| **Dependabot** | Weekly | Opens pull requests for package and GitHub Actions updates |
 
-If any step fails, nothing is published and the current site stays up.
+Deploy repeats the tests because the daily run uses new episode data that no pull request has checked.
+
+Only one deploy runs at a time. A running deploy is never cancelled.
+
+## Deploy by hand
+To publish a new episode right away: **Actions → Deploy → Run workflow** on `main`.
+
+Then check that the episode is on https://www.thesaltycurmudgeons.com/episodes/ and plays.
+
+## Roll back
+1. On GitHub, open the pull request that caused the problem and choose **Revert**.
+2. Merge the revert once CI passes. That deploys the previous version.
 
 ## When something goes wrong
 | Problem | What to do |
@@ -25,11 +64,14 @@ If any step fails, nothing is published and the current site stays up.
 | "Episode is missing a title, date, or audio link" | Fix that episode in Buzzsprout, then run Deploy again. |
 | A new episode is missing | Check that it is public in Buzzsprout, then run Deploy. |
 | Daily deploys have stopped | GitHub turns off scheduled runs after 60 days without activity in a public repo. Open **Actions → Deploy** and choose **Enable workflow**. |
-| A change broke the live site | Revert its pull request on GitHub and merge the revert. |
-
-Changing an episode's title in Buzzsprout also changes its page address, so old links to that page stop working.
+| Deploy passed but the domain does not load | Check the Pages settings below, then DNS in `saltyinfra`. |
+| Dependabot's check fails at **Install** | The packages do not support each other yet. Close that pull request. |
 
 ## GitHub settings
 - **Pages:** source is **GitHub Actions**, custom domain is `www.thesaltycurmudgeons.com`, and HTTPS is enforced.
-- **Branch protection on `main`:** require a pull request and the `web-build-test` check.
-- No secrets are needed.
+- **Branch protection on `main`** (not set as of January 1, 2027): require a pull request and the `web-build-test` check.
+- No secrets or variables are needed.
+
+## Upgrades
+- **Angular:** use `npx ng update`, and move TypeScript at the same time. Dependabot skips TypeScript releases that could be outside Angular's supported range.
+- **Node:** change `node-version` in both workflows, `@types/node`, and the README together.
