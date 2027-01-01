@@ -5,7 +5,7 @@ The public site for the podcast: https://www.thesaltycurmudgeons.com
 It is an Angular site. Every page is built ahead of time as plain HTML and hosted on GitHub Pages. Episodes come from the [Buzzsprout feed](https://feeds.buzzsprout.com/2258948.rss) at build time, so publishing an episode on Buzzsprout is all it takes: the daily deploy adds it to the site.
 
 ## Run it locally
-Needs Node 24.
+Needs Node 26 (24 also works).
 
 ```bash
 npm ci
