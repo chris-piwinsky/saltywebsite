@@ -1,0 +1,36 @@
+@if (episode(); as episode) {
+  <article>
+    <div class="page-title">
+      <div class="wrap">
+        <h1>{{ episode.title }}</h1>
+        <p class="facts">
+          <span>{{ episode.label }}</span>
+          <time [attr.datetime]="episode.isoDate">{{ episode.date }}</time>
+          <span>{{ episode.duration }}</span>
+        </p>
+      </div>
+    </div>
+    <div class="player">
+      <div class="wrap">
+        <audio controls preload="none" [src]="episode.audio" [attr.aria-label]="'Play ' + episode.title"></audio>
+      </div>
+    </div>
+    <div class="wrap notes">
+      @for (paragraph of episode.notes; track $index) {
+        <p>{{ paragraph }}</p>
+      }
+      <p><a routerLink="/platforms">Listen in your podcast app</a></p>
+    </div>
+  </article>
+
+  <nav class="wrap" aria-label="More episodes">
+    @if (older(); as older) {
+      <a [routerLink]="['/episodes', older.slug]"><span>Previous episode</span>{{ older.title }}</a>
+    }
+    @if (newer(); as newer) {
+      <a class="newer" [routerLink]="['/episodes', newer.slug]"><span>Next episode</span>{{ newer.title }}</a>
+    }
+  </nav>
+} @else {
+  <app-not-found />
+}

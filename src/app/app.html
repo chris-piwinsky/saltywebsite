@@ -1,0 +1,28 @@
+<header>
+  <div class="wrap">
+    <a class="logo" routerLink="/">
+      <img src="images/logo.webp" alt="The Salty Curmudgeons, home" width="240" height="210" />
+    </a>
+    <nav aria-label="Main">
+      <a routerLink="/episodes" routerLinkActive="current">Episodes</a>
+      <a routerLink="/about" routerLinkActive="current" ariaCurrentWhenActive="page">The Curmudgeons</a>
+      <a routerLink="/platforms" routerLinkActive="current" ariaCurrentWhenActive="page">Listen</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <router-outlet />
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Got something to complain about? Tell us.</p>
+    <ul>
+      @for (link of contacts; track link.name) {
+        <li><a [href]="link.url">{{ link.name }}</a></li>
+      }
+    </ul>
+    <small>© The Salty Curmudgeons LLC. All rights reserved.</small>
+  </div>
+</footer>

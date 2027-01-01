@@ -1,0 +1,49 @@
+<section class="hero">
+  <div class="wrap">
+    <div class="intro">
+      <h1>Three curmudgeons with opinions on everything</h1>
+      <p>
+        Not afraid to speak their minds, the Salty Curmudgeons share their wisdom and thoughts on culture, lifestyle,
+        current events, and sports. Sometimes controversial and always entertaining.
+      </p>
+    </div>
+    <div class="crew" aria-hidden="true">
+      <img class="side" src="images/killjoy.webp" alt="" width="558" height="900" />
+      <img class="middle" src="images/riptide.webp" alt="" width="564" height="900" fetchpriority="high" />
+      <img class="side" src="images/blaze.webp" alt="" width="534" height="900" />
+    </div>
+  </div>
+</section>
+
+<section class="bar" aria-labelledby="latest">
+  <div class="wrap">
+    <div>
+      <h2 id="latest">Latest episode</h2>
+      <a class="title" [routerLink]="['/episodes', latest.slug]">{{ latest.title }}</a>
+      <p>
+        <span>{{ latest.label }}</span>
+        <time [attr.datetime]="latest.isoDate">{{ latest.date }}</time>
+        <span>{{ latest.duration }}</span>
+      </p>
+    </div>
+    <audio controls preload="none" [src]="latest.audio" [attr.aria-label]="'Play ' + latest.title"></audio>
+  </div>
+</section>
+
+<div class="wrap columns">
+  <section aria-labelledby="recent">
+    <h2 id="recent">Recent episodes</h2>
+    <app-episode-rows [episodes]="recent" />
+    <a class="more" routerLink="/episodes">See all {{ count }} episodes</a>
+  </section>
+
+  <section aria-labelledby="apps">
+    <h2 id="apps">Listen in your app</h2>
+    <ul>
+      @for (app of apps; track app.name) {
+        <li><a [href]="app.url">{{ app.name }}</a></li>
+      }
+    </ul>
+    <a class="more" routerLink="/platforms">See every app</a>
+  </section>
+</div>
