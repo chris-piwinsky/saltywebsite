@@ -1,0 +1,23 @@
+section {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: clamp(2.5rem, 6vw, 4.5rem);
+}
+
+img {
+  width: auto;
+  height: clamp(260px, 32vw, 400px);
+}
+
+p {
+  max-width: 65ch;
+  margin-top: 1rem;
+}
+
+@media (min-width: 700px) {
+  section {
+    grid-template-columns: 17rem 1fr;
+    gap: clamp(1.5rem, 5vw, 4rem);
+    align-items: center;
+  }
+}

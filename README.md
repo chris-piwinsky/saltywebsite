@@ -1,37 +1,36 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# The Salty Curmudgeons website
 
-## Getting Started
+The public site for the podcast: https://www.thesaltycurmudgeons.com
 
-First, run the development server:
+It is an Angular site. Every page is built ahead of time as plain HTML and hosted on GitHub Pages. Episodes come from the [Buzzsprout feed](https://feeds.buzzsprout.com/2258948.rss) at build time, so publishing an episode on Buzzsprout is all it takes: the daily deploy adds it to the site.
+
+## Run it locally
+Needs Node 24.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
+npm ci
+npm start          # http://localhost:4200
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+`npm start` downloads the episodes only the first time. Run `npm run episodes` to refresh them.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Check it
+```bash
+npm test                          # episode loader
+npm run build                     # fresh episodes and the finished site in dist/web/browser
+npx playwright install chromium   # first time only
+npm run e2e                       # browser and accessibility tests on the finished site
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+## Where things are
+| Path | What it holds |
+|---|---|
+| `src/app/pages/` | Home, episode list, episode, The Curmudgeons, Listen, and 404 pages |
+| `src/app/shared/links.ts` | Podcast app and social links |
+| `src/styles.scss` | Colors, type, and shared styles |
+| `scripts/episodes.mjs` | Turns the feed into episode data |
+| `public/images/` | Optimized images used by the site |
+| `art/` | Original artwork, not published |
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
-
-- [Setup github actions to deploy](https://medium.com/@ayyazzafar/how-to-host-next-js-app-on-github-pages-using-github-actions-ci-cd-35c413074bd4)
-- [NextJS blogging](https://www.youtube.com/watch?v=puIQhnjOfbc)
+## Deploy
+Merging to `main` deploys. See [docs/git-branch-and-deploy.md](docs/git-branch-and-deploy.md). The domain's DNS is in the separate `saltyinfra` repo.
