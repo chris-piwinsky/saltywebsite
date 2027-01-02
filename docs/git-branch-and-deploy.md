@@ -35,14 +35,15 @@ flowchart LR
    git commit -m "Short description of the change"
    git push -u origin feat/my-change
    ```
-4. When `web-build-test` passes, **Squash and merge**, then delete the branch.
+4. When `web-build-test` and `terraform-validate` pass, **Squash and merge**, then delete the branch.
 
 ## What runs
 | Workflow | When | What it does |
 |---|---|---|
-| **CI** (`ci.yml`) | Pull requests to `main` | Install, security audit, loader tests, build, browser tests |
+| **CI** (`ci.yml`) | Pull requests to `main` | Install, security audit, loader tests, build, browser tests. Also Terraform format and validation. |
 | **Deploy** (`deploy.yml`) | Merge to `main`, daily at 11:23 UTC, or by hand | Install, loader tests, build with fresh episodes, browser tests, publish |
-| **Dependabot** | Weekly | Opens pull requests for package and GitHub Actions updates |
+| **Deploy DNS** (`deploy-dns.yml`) | Merge to `main` that changes `infra/terraform`, or by hand | Plans and applies the [DNS records](dns.md) |
+| **Dependabot** | Weekly, and monthly for Terraform | Opens pull requests for package, GitHub Actions, and Terraform provider updates |
 
 Deploy repeats the tests because the daily run uses new episode data that no pull request has checked.
 
@@ -64,13 +65,13 @@ Then check that the episode is on https://www.thesaltycurmudgeons.com/episodes/ 
 | "Episode is missing a title, date, or audio link" | Fix that episode in Buzzsprout, then run Deploy again. |
 | A new episode is missing | Check that it is public in Buzzsprout, then run Deploy. |
 | Daily deploys have stopped | GitHub turns off scheduled runs after 60 days without activity in a public repo. Open **Actions → Deploy** and choose **Enable workflow**. |
-| Deploy passed but the domain does not load | Check the Pages settings below, then DNS in `saltyinfra`. |
+| Deploy passed but the domain does not load | Check the Pages settings below, then [DNS](dns.md). |
 | Dependabot's check fails at **Install** | The packages do not support each other yet. Close that pull request. |
 
 ## GitHub settings
 - **Pages:** source is **GitHub Actions**, custom domain is `www.thesaltycurmudgeons.com`, and HTTPS is enforced.
-- **Branch protection on `main`** (not set as of January 1, 2027): require a pull request and the `web-build-test` check.
-- No secrets or variables are needed.
+- **Branch protection on `main`** (not set as of January 1, 2027): require a pull request and the `web-build-test` and `terraform-validate` checks.
+- The site needs no secrets or variables. Deploy DNS uses the `production` environment: see [DNS setup](dns.md#one-time-setup).
 
 ## Upgrades
 - **Angular:** use `npx ng update`, and move TypeScript at the same time. Dependabot skips TypeScript releases that could be outside Angular's supported range.

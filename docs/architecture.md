@@ -4,7 +4,7 @@
 - **Site:** Angular 22. Every page is prerendered to HTML during the build, then becomes interactive in the browser.
 - **Content:** Episodes come from the Buzzsprout RSS feed at build time. Everything else is in this repo.
 - **Hosting:** GitHub Pages, published by GitHub Actions.
-- **DNS:** Route 53, managed by Terraform in the `saltyinfra` repo.
+- **DNS:** Route 53, managed by Terraform in `infra/terraform`. See [DNS and infrastructure](dns.md).
 - **Audio:** streamed by the visitor's browser from Buzzsprout. The site never stores or proxies it, so plays still count in Buzzsprout's statistics.
 
 ## Topology
@@ -13,7 +13,7 @@
 flowchart TB
   Visitor["Visitor's browser"]
 
-  subgraph AWS["AWS (saltyinfra repo)"]
+  subgraph AWS["AWS"]
     DNS["Route 53<br/>thesaltycurmudgeons.com"]
   end
 

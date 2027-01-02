@@ -9,7 +9,11 @@ Public podcast site, https://www.thesaltycurmudgeons.com. Angular 22, prerendere
 - Keep existing web addresses working: `/`, `/about`, `/episodes`, `/platforms`, and the episode pages.
 - Do not load the feed in the browser. Buzzsprout's redirect breaks cross-origin requests, which left the old Episodes page empty.
 - Do not edit `src/app/episodes/episodes.json`; the build generates it.
+- `infra/terraform` changes live DNS when merged, and removing a record takes the site offline. Never run `terraform apply` or `terraform destroy` unless explicitly asked. Read `docs/dns.md` first.
 - No secrets or browser captures (`*.har`) in git.
+
+## Supporting the live site
+For a problem on the live site, a failed deploy, or a health check, follow `.claude/skills/site-support/SKILL.md`. Start with `.claude/skills/site-support/checkup.sh`.
 
 ## Conventions
 - Standalone components, `inject()`, signals, OnPush. Files are `name.component.ts` with `name.html` and `name.scss`; classes have no `Component` suffix.
@@ -18,4 +22,4 @@ Public podcast site, https://www.thesaltycurmudgeons.com. Angular 22, prerendere
 - Host names are written Riptide, Blaze, and KillJoy.
 
 ## Before finishing
-Run `npm test`, `npm run build`, and `npm run e2e`, in that order: the browser tests use the built site. Report failures with their output.
+Run `npm test`, `npm run build`, and `npm run e2e`, in that order: the browser tests use the built site. For `infra/terraform`, run `terraform fmt -check`, `terraform init -backend=false`, and `terraform validate`. Report failures with their output.

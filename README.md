@@ -19,9 +19,8 @@ flowchart LR
 |---|---|
 | [Architecture](docs/architecture.md) | Hosting topology, how a page and an episode get to a visitor, design decisions, security, and limits |
 | [Git branching and deploy](docs/git-branch-and-deploy.md) | Branch → PR → CI → merge → Deploy, the daily deploy, rollback, troubleshooting, and GitHub settings |
+| [DNS and infrastructure](docs/dns.md) | The domain's records, Terraform, AWS access, and setup |
 | [Agent rules](AGENTS.md) | Conventions for people and coding agents |
-
-The domain's DNS records are managed in the separate `saltyinfra` repo.
 
 ## Structure
 ```text
@@ -30,6 +29,7 @@ src/app/episodes/   Episode data service and the episode rows
 src/app/shared/     Links, and page titles and descriptions
 src/styles.scss     Colors, type, and shared styles
 scripts/            Loads the feed, and finishes the build (404, sitemap, robots)
+infra/terraform/    The domain's DNS records
 e2e/                Browser and accessibility tests on the built site
 public/             Images and icons, published as they are
 art/                Original artwork, not published
@@ -66,4 +66,4 @@ npm run e2e                       # browser and accessibility tests, desktop and
 ```
 
 ## Deploy
-Merging a pull request to `main` deploys. To deploy by hand: **Actions → Deploy → Run workflow**. See [Git branching and deploy](docs/git-branch-and-deploy.md).
+Merging a pull request to `main` deploys the site. Changes in `infra/terraform` also update live DNS, so [preview the plan](docs/dns.md#change-a-record) first. To deploy by hand: **Actions → Deploy → Run workflow**. See [Git branching and deploy](docs/git-branch-and-deploy.md).

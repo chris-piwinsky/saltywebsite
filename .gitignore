@@ -18,3 +18,18 @@
 
 .DS_Store
 *.log
+
+# Terraform working files, state, plans, and settings
+.terraform/
+*.tfstate
+*.tfstate.*
+tfplan
+*.tfplan
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+*.tfvars
+*.tfvars.json
